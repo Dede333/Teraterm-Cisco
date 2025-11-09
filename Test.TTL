@@ -1,0 +1,30 @@
+; === TERATERM 5.4.0 Macro TTL pour configuration matériel Cisco via port COM ===
+; Sample code for Cisco 1801
+
+; --- Connexion série ---
+connect '/C=3'															   ; connection via le port COM3
+pause 1																	   ; 1 sec d'attente	
+
+; --- Login ---
+wait 'Would you like to enter the initial configuration dialog? [yes/no]:' ; assistant configuration ?
+sendln 'n'																   ; pas d'assistant
+waitln 'Press RETURN to get started!'
+pause 10																   ; (en s) attends la fin du diagnostique des interfaces
+sendln ''																   ; entrée pour avoir le prompt
+wait '>'																   ; simple utilisateur
+sendln 'enable'															   ; passage en mode enable
+wait '#'																   ; admin
+sendln 'configure terminal'												   ; configuration du terminal
+wait '(config)#'
+sendln 'interface vlan1'												   ; interface vlan1
+wait '(config-if)#'
+sendln 'ip address 192.168.0.1 255.255.255.0'							   ; adresse et masque de sous-reseau
+wait '(config-if)#'
+sendln 'no shutdown'													   ; interface toujours activée
+wait '(config-if)#'
+sendln 'exit'															   ; sortir du l'interface 
+wait '(config)#'														   
+sendln 'exit'															   ; sortir du mode configuration terminal
+wait '#'
+sendln 'write mem'														   ; sauvegarde de la configuration vers startup-config
+wait '#'
